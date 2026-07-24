@@ -4,16 +4,24 @@
 \alias{convert_front_matter}
 \title{Convert R Markdown front matter to Quarto front matter}
 \usage{
-convert_front_matter(front_matter)
+convert_front_matter(front_matter, execute_defaults = NULL)
 }
 \arguments{
 \item{front_matter}{Parsed R Markdown front matter (a list).}
+
+\item{execute_defaults}{Optional named list of global knitr chunk defaults
+(e.g. from a \code{knitr::opts_chunk$set()} call the pipeline extracted from the
+setup chunk). Execute-level options are folded into \verb{execute:}.}
 }
 \value{
-A list of Quarto front matter, plus any conversion warnings.
+A list with \code{front_matter} (the converted list) and \code{warnings} (a
+character vector).
 }
 \description{
-Maps \verb{output:} formats to Quarto \verb{format:}, folds global knitr options into
-\verb{execute:}, and preserves \code{bibliography}, \code{csl}, and \code{reference_docx}.
+Maps the R Markdown \verb{output:} field to Quarto \verb{format:} (including nested
+format options and \code{reference_docx} -> \code{reference-doc}), folds global knitr
+chunk defaults into \verb{execute:}, and preserves everything else -- including
+\code{bibliography} and \code{csl} -- unchanged. Conversions that are approximate or
+unrecognized emit warnings rather than silently changing meaning.
 }
 \keyword{internal}

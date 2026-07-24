@@ -10,9 +10,14 @@ parse_front_matter(lines)
 \item{lines}{Character vector of the document's lines.}
 }
 \value{
-A list with the parsed front matter and the line range it occupied.
+A list with \code{front_matter} (the parsed block as a list; empty when
+the document has no front matter) and \code{range} (the 1-based line numbers of
+the opening and closing fences, or \code{integer(0)} when absent).
 }
 \description{
-Extracts the leading \verb{---} fenced YAML block and parses it.
+Extracts the leading \verb{---} fenced YAML block and parses it. The block must be
+at the top of the document (only blank lines may precede it). A block that is
+opened but never closed is treated as an error rather than parsed
+optimistically.
 }
 \keyword{internal}
