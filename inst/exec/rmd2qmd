@@ -1,0 +1,4 @@
+#!/usr/bin/env Rscript
+# rmd2qmd command-line entrypoint. See R/cli.R for argument handling.
+status <- rmd2qmd::run_cli(commandArgs(trailingOnly = TRUE))
+quit(status = if (is.null(status)) 0L else as.integer(status))

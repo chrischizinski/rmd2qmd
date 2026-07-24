@@ -1,0 +1,18 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+docs/
+inst/doc/
+
+# AI assistant files
+# Note: CLAUDE.md is intentionally committed (shared project guidance).
+.claude/
+CLAUDE.local.md
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
+.aider*
+.codegraph/
+graphify-out/

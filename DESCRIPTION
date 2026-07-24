@@ -1,0 +1,28 @@
+Package: rmd2qmd
+Title: Convert R Markdown Documents to Quarto
+Version: 0.0.0.9000
+Authors@R:
+    person("Chris", "Chizinski", , "chris.chizinski@gmail.com", role = c("aut", "cre"))
+Description: Migrates legacy R Markdown ('.Rmd') documents to modern Quarto
+    ('.qmd') documents while preserving rendering behavior, executable code,
+    and document structure. Parses YAML front matter, the Markdown abstract
+    syntax tree, and knitr chunks to produce clean, idiomatic Quarto output
+    with detailed conversion reports.
+License: MIT + file LICENSE
+URL: https://github.com/chrischizinski/rmd2qmd
+BugReports: https://github.com/chrischizinski/rmd2qmd/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports:
+    cli,
+    commonmark,
+    fs,
+    processx,
+    stringr,
+    xml2,
+    yaml
+Suggests:
+    quarto,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
