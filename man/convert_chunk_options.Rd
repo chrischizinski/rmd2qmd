@@ -7,14 +7,17 @@
 convert_chunk_options(options)
 }
 \arguments{
-\item{options}{Named list of knitr chunk options.}
+\item{options}{Named list of knitr chunk options (as produced by
+\code{\link[=parse_chunk_header]{parse_chunk_header()}}).}
 }
 \value{
-A character vector of \verb{#| key: value} cell-option lines.
+A character vector of \verb{#| key: value} cell-option lines, in input
+order.
 }
 \description{
 Translates knitr option names/values to Quarto \verb{#|} cell options using the
 internal \code{.chunk_option_map}. Options without a Quarto equivalent warn
-rather than being silently dropped.
+rather than being silently dropped, and are emitted best-effort under their
+dot-to-dash name so rendering behavior is preserved.
 }
 \keyword{internal}

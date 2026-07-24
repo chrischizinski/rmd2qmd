@@ -10,10 +10,14 @@ parse_chunk_header(header)
 \item{header}{A single chunk-header line.}
 }
 \value{
-A list with \code{engine}, \code{label}, and \code{options} (a named list).
+A list with \code{engine} (string), \code{label} (string or \code{NULL}), and
+\code{options} (a named list of parsed values).
 }
 \description{
 Splits a header such as \verb{```\{r label, echo=FALSE, fig.cap="x"\}} into its
-engine, label, and named options.
+engine, label, and named options. Option values are parsed to R types where
+they are literal constants (logicals, numbers, strings); genuine R
+expressions (e.g. \code{fig.width = n}) are preserved verbatim as a \code{chunk_expr}
+object rather than evaluated, so meaning is never silently changed.
 }
 \keyword{internal}
