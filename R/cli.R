@@ -2,7 +2,7 @@
 #'
 #' Parses command-line arguments and dispatches to [convert_file()] or
 #' [convert_directory()]. Intended to be called from the executable script at
-#' `inst/exec/rmd2qmd`.
+#' `inst/bin/rmd2qmd`.
 #'
 #' Supported flags: `--recursive --validate --report --overwrite --dry-run
 #' --verbose --diff`.

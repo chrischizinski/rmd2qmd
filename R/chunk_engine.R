@@ -12,8 +12,8 @@ parse_chunk_header <- function(header) {
 
 #' Convert knitr chunk options to Quarto cell options
 #'
-#' Translates knitr option names/values to Quarto `#|` cell options using
-#' [.chunk_option_map]. Options without a Quarto equivalent produce a warning
+#' Translates knitr option names/values to Quarto `#|` cell options using the
+#' internal `.chunk_option_map`. Options without a Quarto equivalent warn
 #' rather than being silently dropped.
 #'
 #' @param options Named list of knitr chunk options.
