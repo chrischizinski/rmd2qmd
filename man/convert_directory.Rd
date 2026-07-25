@@ -20,7 +20,7 @@ convert_directory(
 \item{overwrite, dry_run, validate}{Passed through to \code{\link[=convert_file]{convert_file()}}.}
 }
 \value{
-Invisibly, a list of per-file conversion results.
+Invisibly, a list of per-file conversion results, named by input path.
 }
 \description{
 Discovers \code{.Rmd} files under \code{path} and converts each with \code{\link[=convert_file]{convert_file()}}.

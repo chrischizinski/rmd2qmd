@@ -110,6 +110,31 @@ convert_front_matter <- function(front_matter, execute_defaults = NULL) {
 }
 
 
+#' Render Quarto front matter back to a fenced YAML block
+#'
+#' The counterpart to [parse_front_matter()]. Booleans are emitted as YAML
+#' 1.2 `true`/`false`; `yaml::as.yaml()`'s default `yes`/`no` is YAML 1.1 and
+#' Quarto's parser reads it back as the literal string "yes", silently
+#' flipping e.g. `toc: yes` from a boolean to a string.
+#'
+#' @param front_matter A list, typically from [convert_front_matter()].
+#' @return A character vector of lines (`---` fences included), or
+#'   `character(0)` when `front_matter` is empty -- no block is emitted for a
+#'   document that had none.
+#' @keywords internal
+render_front_matter <- function(front_matter) {
+  if (length(front_matter) == 0) {
+    return(character(0))
+  }
+  text <- yaml::as.yaml(front_matter, handlers = list(logical = .yaml_verbatim_logical))
+  c("---", strsplit(text, "\n", fixed = TRUE)[[1]], "---")
+}
+
+.yaml_verbatim_logical <- function(x) {
+  structure(ifelse(x, "true", "false"), class = "verbatim")
+}
+
+
 # ---- internal helpers -------------------------------------------------------
 
 # R Markdown output format -> Quarto format name.
