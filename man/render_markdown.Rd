@@ -7,12 +7,19 @@
 render_markdown(ast)
 }
 \arguments{
-\item{ast}{An xml2 Markdown AST.}
+\item{ast}{An xml2 Markdown AST produced by \code{\link[=parse_markdown]{parse_markdown()}}.}
 }
 \value{
 A character vector of Quarto Markdown lines.
 }
 \description{
-Render a converted AST back to Quarto-flavored Markdown
+Reproduces the original document verbatim except where a conversion engine
+has explicitly opted a node into replacement by setting its
+\code{rmd2qmd-replace} attribute (e.g. via \code{\link[=mark_node_replacement]{mark_node_replacement()}}) to the
+literal text that should appear in that node's source span. Nodes without
+that attribute -- which is everything by default -- are copied unchanged
+from the original source, so headings, lists, tables, and inline R survive
+untouched instead of being regenerated from the AST and risking formatting
+drift.
 }
 \keyword{internal}

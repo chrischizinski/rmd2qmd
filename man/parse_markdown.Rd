@@ -14,6 +14,9 @@ An xml2 document representing the Markdown AST.
 }
 \description{
 Uses commonmark/xml2 so that prose, headings, lists, tables, citations, and
-inline R are transformed structurally rather than by regex.
+inline R are transformed structurally rather than by regex. The AST carries
+\code{sourcepos} on every node and the original lines are stashed on the
+returned object so \code{\link[=render_markdown]{render_markdown()}} can reproduce untouched content
+verbatim.
 }
 \keyword{internal}
