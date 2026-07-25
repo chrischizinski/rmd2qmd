@@ -12,9 +12,12 @@ validate_document(path, quiet = TRUE)
 \item{quiet}{Suppress Quarto's own output? Default \code{TRUE}.}
 }
 \value{
-A list with \code{success}, \code{warnings}, \code{errors}, and \code{elapsed}.
+A list with \code{success} (logical), \code{warnings} (character vector),
+\code{errors} (character vector), and \code{elapsed} (seconds, numeric).
 }
 \description{
 Shells out to \verb{quarto render} via processx and captures whether the render
-succeeded along with warnings, errors, and elapsed time.
+succeeded along with warnings, errors, and elapsed time. Requires the
+Quarto CLI (and the \code{quarto} R package, used only to locate the CLI
+binary) to be installed.
 }
