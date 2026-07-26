@@ -10,12 +10,15 @@ convert_cross_references(ast)
 \item{ast}{An xml2 Markdown AST.}
 }
 \value{
-The AST with cross-references converted, plus conversion warnings.
+A list with \code{ast} (the AST with cross-references converted) and
+\code{warnings} (a character vector, possibly empty).
 }
 \description{
 Detects bookdown figure/table references (e.g. \verb{\\@ref(fig:label)}) and
 equation labels, converting them to Quarto's \verb{@fig-}, \verb{@tbl-}, and \verb{@eq-}
-forms when an unambiguous mapping exists. Ambiguous cases emit a warning and
-are left unchanged.
+forms when an unambiguous mapping exists. Duplicate label definitions
+(\verb{(#fig:label)} appearing more than once) are ambiguous -- rewriting a
+reference to one of them could point at the wrong target -- so they are
+left unchanged and reported as a warning instead of guessed at.
 }
 \keyword{internal}

@@ -48,6 +48,7 @@ convert_file <- function(path,
 
   ast <- parse_markdown(body_lines)
   convert_body_chunks(ast)
+  xref_out <- convert_cross_references(ast)
   new_body <- render_markdown(ast)
 
   final_lines <- c(render_front_matter(fm_out$front_matter), new_body)
@@ -55,7 +56,7 @@ convert_file <- function(path,
   result <- list(
     input = path,
     output = output,
-    warnings = fm_out$warnings,
+    warnings = c(fm_out$warnings, xref_out$warnings),
     written = FALSE,
     lines = NULL,
     validation = NULL
