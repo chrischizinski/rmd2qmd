@@ -7,15 +7,18 @@
 generate_report(results, output = NULL)
 }
 \arguments{
-\item{results}{A conversion result, or list of results, from \code{\link[=convert_file]{convert_file()}}
-/ \code{\link[=convert_directory]{convert_directory()}}.}
+\item{results}{A conversion result from \code{\link[=convert_file]{convert_file()}}, or a list of
+results such as the one returned by \code{\link[=convert_directory]{convert_directory()}}.}
 
-\item{output}{Path to write the report. \code{NULL} returns the report as a string.}
+\item{output}{Path to write the report. \code{NULL} returns the report as a string
+without writing a file.}
 }
 \value{
-Invisibly, the report as a character string.
+Invisibly, the report as a single string (one \verb{\\n}-joined Markdown
+document).
 }
 \description{
-Summarizes a conversion run: files converted, rules applied, warnings,
-unsupported features encountered, and validation results.
+Summarizes a conversion run: files converted, warnings raised by the
+conversion engines, and validation results, so a user can see at a glance
+what needs a manual look instead of hunting through console output.
 }
